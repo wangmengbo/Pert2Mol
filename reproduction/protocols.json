@@ -1,0 +1,236 @@
+{
+  "original_interface_example": {
+    "scope": "ordinary interface example, not exact historical-score replay",
+    "training_entrypoint": "train_pert2mol.py",
+    "epochs": 300,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "scheduler": "cosine",
+    "generation_entrypoint": "generate.py",
+    "inference_mode": "generation",
+    "sampling_steps": 50,
+    "guidance": "legacy 2/2 compositional; distinct from reported anchored GDP 4/5"
+  },
+  "gdp_compound_grouped": {
+    "table": "2",
+    "representations": [
+      "treatment",
+      "difference",
+      "concat",
+      "paired"
+    ],
+    "compound_count": 39,
+    "fold_count": 5,
+    "validation_parents_per_fold": 4,
+    "training_seeds": [
+      42
+    ],
+    "rna_features": 2000,
+    "train_only_gene_selection": true,
+    "encoder_steps": 2000,
+    "flow_steps": 30000,
+    "batch_size": 32,
+    "draws_per_query": 10,
+    "euler_steps": 50,
+    "image_rna_guidance": [
+      4,
+      5
+    ],
+    "weights": "validation-selected EMA"
+  },
+  "gdp_seen_well_and_condition": {
+    "table": "3",
+    "representations": [
+      "treatment",
+      "difference",
+      "concat",
+      "paired"
+    ],
+    "scopes": [
+      "well",
+      "condition"
+    ],
+    "compound_count": 39,
+    "queries_by_scope": {
+      "well": 206,
+      "condition": 39
+    },
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "encoder_steps": 2000,
+    "flow_steps": 30000,
+    "draws_per_query": 10,
+    "euler_steps": 50,
+    "image_rna_guidance": [
+      4,
+      5
+    ],
+    "batch_size": 32,
+    "weights": "final EMA (last.pt)"
+  },
+  "way_compound_disjoint": {
+    "table": "2",
+    "representations": [
+      "treatment",
+      "difference_input",
+      "concat",
+      "control_delta_simple"
+    ],
+    "fitting_parents": 713,
+    "selection_parents": 106,
+    "evaluation_parents": 191,
+    "training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "draws_per_query": 16,
+    "euler_steps": 50,
+    "image_rna_guidance": [
+      1,
+      1
+    ]
+  },
+  "tahoe_exact_measured_response": {
+    "expression_width": 2000,
+    "assay_hours": 24,
+    "metric": [
+      "signed Pearson",
+      "positive and negative top-50 gene Jaccard",
+      "Hallmark program Pearson"
+    ],
+    "matching_scopes": [
+      "cross_plate_independent_control",
+      "same_plate_shared_control"
+    ],
+    "figures": [
+      "6"
+    ],
+    "sections": [
+      "S4"
+    ]
+  },
+  "tahoe_library": {
+    "tables": [
+      "S4",
+      "S5"
+    ],
+    "metric": [
+      "measured-neighbour signed RNA Pearson",
+      "fine MoA annotation",
+      "shared target annotation"
+    ],
+    "primary_rna_similarity_threshold": 0.6,
+    "rna_thresholds": [
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "morgan_radius": 2,
+    "morgan_bits": 2048,
+    "figures": [
+      "S1",
+      "S2"
+    ],
+    "sections": [
+      "S8"
+    ]
+  },
+  "gdp_seed5601_guidance": {
+    "table": "3",
+    "section": "S6",
+    "scope": "seen-parent 39 held conditions",
+    "training_seed": 5601,
+    "inference_seed": 42,
+    "draws_per_query_per_mode": 10,
+    "euler_steps": 50,
+    "weights": "raw",
+    "task_batch_size": 8,
+    "draws_per_batch": 1,
+    "decode_batch_size": 8,
+    "settings": {
+      "guided": {
+        "image_rna_guidance": [
+          4,
+          5
+        ],
+        "selected_steps_by_t_d_c_p": [
+          15000,
+          15000,
+          15000,
+          15000
+        ]
+      },
+      "unguided": {
+        "image_rna_guidance": [
+          1,
+          1
+        ],
+        "selected_steps_by_t_d_c_p": [
+          5000,
+          15000,
+          15000,
+          15000
+        ]
+      }
+    },
+    "entrypoint": "reproduction.gdp_seed5601"
+  },
+  "gdp_measured_neighbour": {
+    "section": "S8",
+    "folds": 5,
+    "seed": 42,
+    "queries": 206,
+    "correct_draws_per_query": 10,
+    "morgan_radius": 2,
+    "morgan_bits": 2048,
+    "tanimoto_threshold": 0.6,
+    "context": [
+      "cell_line",
+      "dose",
+      "timepoint"
+    ],
+    "expression_width": 2000,
+    "entrypoint": "reproduction.gdp_measured_neighbour",
+    "table": "S6"
+  },
+  "way_multitoken_development": {
+    "section": "S5",
+    "comparison_parents": 128,
+    "training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "draws_per_query_per_mode": 16,
+    "hit_threshold": 0.3,
+    "references": [
+      "random library",
+      "RNA nearest",
+      "CP nearest"
+    ],
+    "entrypoint": "reproduction.way_panel128",
+    "table": "S2"
+  },
+  "gdp_plain_baselines": {
+    "table": "4",
+    "candidate_table": "S3",
+    "section": "S6",
+    "training_seed": 5741,
+    "encoder_steps": 1200,
+    "flow_steps": 12000,
+    "weights": "raw",
+    "draws_per_query_per_mode": 26,
+    "candidate_draws": 16,
+    "property_attempts": 1000,
+    "entrypoints": [
+      "reproduction.gdp_plain_train",
+      "reproduction.gdp_plain_generate",
+      "reproduction.gdp_plain_metrics"
+    ]
+  }
+}

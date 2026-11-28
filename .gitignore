@@ -1,0 +1,20 @@
+*.ckpt
+*.pyc
+*.out
+*.pt
+*.txt
+*.json
+*.tsv
+*.sh
+*.log
+**/__pycahce__
+results/
+plots/
+backup/
+
+# Local inputs and outputs
+__pycache__/
+checkpoints/
+data/
+outputs/
+work/
